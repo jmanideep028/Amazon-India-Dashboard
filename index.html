@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazon India Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Management view</p>
+        <h1>Amazon India Dashboard</h1>
+      </div>
+      <p class="meta" id="meta"></p>
+    </div>
+  </header>
+
+  <div class="filters">
+    <div class="wrap">
+      <div class="field"><label for="filter-year">Year</label><select id="filter-year"></select></div>
+      <div class="field"><label for="filter-category">Category</label><select id="filter-category"></select></div>
+      <div class="field"><label for="filter-state">State</label><select id="filter-state"></select></div>
+      <div class="field"><label for="filter-payment">Payment</label><select id="filter-payment"></select></div>
+      <div class="field"><label for="filter-fulfillment">Fulfilment</label><select id="filter-fulfillment"></select></div>
+      <button type="button" class="reset" id="reset">Reset filters</button>
+      <p class="hint">Tip: click a bar in the category, payment, fulfilment or state charts to filter the whole dashboard. Click it again to clear.</p>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <p class="empty" id="empty" hidden>No orders match these filters. Try resetting one of them.</p>
+
+    <div id="content">
+      <section aria-labelledby="h-overview">
+        <div class="section-head">
+          <h2 id="h-overview">Overall sales and profit performance</h2>
+          <p>Revenue, profit margin and the monthly trajectory for the selected filters</p>
+        </div>
+        <div class="kpis" id="kpis-overview"></div>
+        <div class="card">
+          <h3>Monthly sales and profit trend</h3>
+          <p class="sub">Rupees per month. Hover over a month to see its profit margin.</p>
+          <div class="chart tall"><canvas id="chart-trend" role="img" aria-label="Line chart of monthly sales and profit"></canvas></div>
+        </div>
+        <div class="insight"><h3>Performance summary</h3><ul id="insight-overview"></ul></div>
+      </section>
+
+      <section aria-labelledby="h-products">
+        <div class="section-head">
+          <h2 id="h-products">Category and product performance</h2>
+          <p>Category mix, best sellers and the products with the thinnest margins</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Sales by category</h3>
+            <div class="chart short"><canvas id="chart-category-sales" role="img" aria-label="Sales by category"></canvas></div></div>
+          <div class="card"><h3>Profit by category</h3>
+            <div class="chart short"><canvas id="chart-category-profit" role="img" aria-label="Profit by category"></canvas></div></div>
+          <div class="card"><h3>Units sold by category</h3>
+            <div class="chart short"><canvas id="chart-category-units" role="img" aria-label="Units sold by category"></canvas></div></div>
+        </div>
+        <div class="grid wide">
+          <div class="card"><h3>Top 10 products by sales</h3>
+            <div class="chart xtall"><canvas id="chart-top-products" role="img" aria-label="Top 10 products by sales"></canvas></div></div>
+          <div class="card"><h3>Products that need attention</h3>
+            <p class="sub">The five with the lowest profit margin in the current view.</p>
+            <div class="table-wrap"><table id="table-low-margin"></table></div></div>
+        </div>
+        <div class="insight"><h3>Product &amp; category notes</h3><ul id="insight-products"></ul></div>
+      </section>
+
+      <section aria-labelledby="h-status">
+        <div class="section-head">
+          <h2 id="h-status">Order status and revenue loss</h2>
+          <p>Delivered, shipped, returned and cancelled orders, and the order value tied up in the last two</p>
+        </div>
+        <div class="kpis" id="kpis-status"></div>
+        <div class="grid wide">
+          <div class="card"><h3>Orders by status</h3>
+            <div class="chart medium"><canvas id="chart-status" role="img" aria-label="Orders by status"></canvas></div></div>
+          <div class="card"><h3>Returns and cancellations by category</h3>
+            <p class="sub">Share of each category's orders. Hover for counts.</p>
+            <div class="chart medium"><canvas id="chart-loss" role="img" aria-label="Return and cancellation share by category"></canvas></div></div>
+        </div>
+        <div class="insight"><h3>Return &amp; cancellation impact</h3><ul id="insight-status"></ul></div>
+      </section>
+
+      <section aria-labelledby="h-markets">
+        <div class="section-head">
+          <h2 id="h-markets">Payment, fulfilment and geographic performance</h2>
+          <p>Sales and profit split by payment method, fulfilment route and state</p>
+        </div>
+        <div class="grid wide">
+          <div class="card"><h3>Sales and profit by payment method</h3>
+            <div class="chart medium"><canvas id="chart-payment" role="img" aria-label="Sales and profit by payment method"></canvas></div></div>
+          <div class="card"><h3>Sales and profit by fulfilment method</h3>
+            <div class="chart medium"><canvas id="chart-fulfillment" role="img" aria-label="Sales and profit by fulfilment method"></canvas></div></div>
+        </div>
+        <div class="grid wide">
+          <div class="card"><h3>State-wise sales and profit</h3>
+            <div class="chart xtall"><canvas id="chart-state-money" role="img" aria-label="Sales and profit by state"></canvas></div></div>
+          <div class="card"><h3>State-wise orders</h3>
+            <div class="chart xtall"><canvas id="chart-state-orders" role="img" aria-label="Orders by state"></canvas></div></div>
+        </div>
+        <div class="insight"><h3>Channel &amp; regional breakdown</h3><ul id="insight-markets"></ul></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Sales is order value after discount and margin is profit ÷ sales. Cancelled and returned orders keep their sales value but carry no profit in the source data, so totals include revenue that was never kept (see "Revenue lost"). Source: Amazon Sales Data India, 10,000 orders across 5 categories, 25 products and 10 states.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/chart.umd.js"></script>
+  <script src="data/orders.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/aggregate.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/insights.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
